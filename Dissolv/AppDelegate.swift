@@ -47,6 +47,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var pauseMenuItem: NSMenuItem?
     private var settingsWindowController: SettingsWindowController?
     private var workspaceObservers: [NSObjectProtocol] = []
+    private var scrollMonitor: Any?
+    private var lastScrollHandledAt: Date = .distantPast
+
+    /// How often scrolling may reset a hide timer. Timers run for minutes, so once a second is plenty.
+    private let scrollThrottleInterval: TimeInterval = 1
 
     private let logger = Logger(
         subsystem: Bundle.main.bundleIdentifier ?? "com.7sols.Dissolv",
@@ -70,6 +75,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         setupMenus()
         observeWorkspaceApplications()
+        observeScrolling()
 
         for runningApp in NSWorkspace.shared.runningApplications {
             beginWatchingApplicationIfNeeded(runningApp)
@@ -286,6 +292,34 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         )
     }
 
+    /// Scrolling a background window doesn't make its app frontmost, so watch scroll
+    /// events and treat them as activity for the app whose window is under the pointer.
+    private func observeScrolling() {
+        scrollMonitor = NSEvent.addGlobalMonitorForEvents(matching: .scrollWheel) { [weak self] event in
+            self?.handleScroll(event)
+        }
+    }
+
+    private func handleScroll(_ event: NSEvent) {
+        let now = Date()
+        guard now.timeIntervalSince(lastScrollHandledAt) >= scrollThrottleInterval else {
+            return
+        }
+        lastScrollHandledAt = now
+
+        guard let location = event.cgEvent?.location,
+              let processIdentifier = WindowHitTester.owningProcess(at: location),
+              let watched = watchedApplications[processIdentifier],
+              watched.timer != nil,
+              !watched.app.isHidden,
+              !watched.app.isActive else {
+            return
+        }
+
+        logger.debug("\(watched.app.localizedName ?? "", privacy: .public) scrolled, resetting timer")
+        scheduleTimer(for: watched)
+    }
+
     private func beginWatchingApplicationIfNeeded(_ app: NSRunningApplication) {
         guard app.activationPolicy == .regular else {
             return
@@ -479,6 +513,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             workspaceNotificationCenter.removeObserver(observer)
         }
         workspaceObservers.removeAll()
+
+        if let scrollMonitor {
+            NSEvent.removeMonitor(scrollMonitor)
+            self.scrollMonitor = nil
+        }
 
         for watched in watchedApplications.values {
             watched.invalidate()

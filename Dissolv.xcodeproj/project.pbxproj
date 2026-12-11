@@ -24,6 +24,8 @@
 		79408CFA28B2A0B800B7727D /* AdvancedSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79408CFB28B2A0B800B7727D /* AdvancedSettingsView.swift */; };
 		79A0A0022A00000100C74E78 /* HideAfterOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A0A0012A00000100C74E78 /* HideAfterOptions.swift */; };
 		79A0A0042A00000100C74E78 /* AppSettingsResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A0A0032A00000100C74E78 /* AppSettingsResolver.swift */; };
+		79A0A0062A00000100C74E78 /* WindowHitTester.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A0A0052A00000100C74E78 /* WindowHitTester.swift */; };
+		79A0A0312A00000100C74E78 /* WindowHitTesterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A0A0302A00000100C74E78 /* WindowHitTesterTests.swift */; };
 		79A0A0132A00000100C74E78 /* HideAfterOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A0A0122A00000100C74E78 /* HideAfterOptionsTests.swift */; };
 		79A0A0152A00000100C74E78 /* AppSettingsResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79A0A0142A00000100C74E78 /* AppSettingsResolverTests.swift */; };
 		79A0A0212A00000100C74E78 /* Dissolv.app in Frameworks */ = {isa = PBXBuildFile; fileRef = 791284822886903D00C74E78 /* Dissolv.app */; };
@@ -57,6 +59,8 @@
 		79408CFB28B2A0B800B7727D /* AdvancedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsView.swift; sourceTree = "<group>"; };
 		79A0A0012A00000100C74E78 /* HideAfterOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideAfterOptions.swift; sourceTree = "<group>"; };
 		79A0A0032A00000100C74E78 /* AppSettingsResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsResolver.swift; sourceTree = "<group>"; };
+		79A0A0052A00000100C74E78 /* WindowHitTester.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowHitTester.swift; sourceTree = "<group>"; };
+		79A0A0302A00000100C74E78 /* WindowHitTesterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowHitTesterTests.swift; sourceTree = "<group>"; };
 		79A0A0102A00000100C74E78 /* DissolvTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DissolvTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		79A0A0122A00000100C74E78 /* HideAfterOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideAfterOptionsTests.swift; sourceTree = "<group>"; };
 		79A0A0142A00000100C74E78 /* AppSettingsResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsResolverTests.swift; sourceTree = "<group>"; };
@@ -117,6 +121,7 @@
 				7914A98F2899757B00414FCA /* Types.swift */,
 				79A0A0012A00000100C74E78 /* HideAfterOptions.swift */,
 				79A0A0032A00000100C74E78 /* AppSettingsResolver.swift */,
+				79A0A0052A00000100C74E78 /* WindowHitTester.swift */,
 				791284962886A0FF00C74E78 /* main.swift */,
 				79408CFB28B2A0B800B7727D /* AdvancedSettingsView.swift */,
 				791284D22886D1AA00C74E78 /* GeneralSettingsView.swift */,
@@ -132,6 +137,7 @@
 			children = (
 				79A0A0122A00000100C74E78 /* HideAfterOptionsTests.swift */,
 				79A0A0142A00000100C74E78 /* AppSettingsResolverTests.swift */,
+				79A0A0302A00000100C74E78 /* WindowHitTesterTests.swift */,
 			);
 			path = DissolvTests;
 			sourceTree = "<group>";
@@ -279,6 +285,7 @@
 				7914A9902899757B00414FCA /* Types.swift in Sources */,
 				7914A99228997DCA00414FCA /* Defaults+Workaround.swift in Sources */,
 				79A0A0042A00000100C74E78 /* AppSettingsResolver.swift in Sources */,
+				79A0A0062A00000100C74E78 /* WindowHitTester.swift in Sources */,
 				793D0E2428B7695C00AC4B20 /* Calendar+NumberOfDaysBetween.swift in Sources */,
 				791284D12886D1AA00C74E78 /* GeneralSettingsView.swift in Sources */,
 				791284862886903D00C74E78 /* AppDelegate.swift in Sources */,
@@ -290,6 +297,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				79A0A0152A00000100C74E78 /* AppSettingsResolverTests.swift in Sources */,
+				79A0A0312A00000100C74E78 /* WindowHitTesterTests.swift in Sources */,
 				79A0A0132A00000100C74E78 /* HideAfterOptionsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -429,7 +437,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LAJ7DL97K7;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -443,7 +451,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.7sols.Dissolv;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -461,7 +469,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = LAJ7DL97K7;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -475,7 +483,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.7sols.Dissolv;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
